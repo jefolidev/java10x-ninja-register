@@ -35,6 +35,6 @@ public class MissionsModel {
 
     @Setter
     @Getter
-    @OneToMany(mappedBy = "missions" )
+    @OneToMany(mappedBy = "currentMission" )
     private List<NinjaModel> ninjas;
 }

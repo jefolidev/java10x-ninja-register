@@ -38,7 +38,7 @@ public class NinjaModel {
     @Setter
     @Getter
     @ManyToOne
-    @JoinColumn(name = "missions_id") // Foreing Key
+    @JoinColumn(name = "missions_id") // Foreign Key
     private MissionsModel currentMission;
 
     public NinjaModel(String name, String email, int age) {

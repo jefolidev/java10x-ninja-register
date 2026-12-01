@@ -8,7 +8,8 @@ import org.springframework.web.bind.annotation.RestController;
 @RequestMapping
 public class NinjaController {
 
-    @GetMapping("/welcome")
+    @GetMapping("/" +
+            "welcome")
     public String welcome() {
         return "Hello World!";
     }
