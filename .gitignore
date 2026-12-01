@@ -26,4 +26,5 @@ replay_pid*
 # dotenv
 .env
 
+data/
 target/
