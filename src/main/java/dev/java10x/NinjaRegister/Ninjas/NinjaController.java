@@ -35,6 +35,6 @@ public class NinjaController {
     @PatchMapping("/ninja/:id/enable")
     public String enableNinja(String id) { return "Ninja ativado."; };
 
-    @PutMapping("ninja/:id")
-    public String updateNinja(String id) { return "Ninja alterado com sucesso!"; };
+    @DeleteMapping("ninja/{id}")
+    public void updateNinja(@PathVariable String id) { ninjaService.deleteNinjaById(id); };
 }

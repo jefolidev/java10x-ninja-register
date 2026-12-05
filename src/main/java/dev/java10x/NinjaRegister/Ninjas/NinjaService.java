@@ -26,8 +26,18 @@ public class NinjaService {
     };
 
     public NinjaModel findNinjaById(String ninjaId) {
-        Optional<NinjaModel> foundedNinja = ninjaRepository.findById(UUID.fromString(ninjaId));
-        return foundedNinja.orElse(null);
+        Optional<NinjaModel> foundNinja = ninjaRepository.findById(UUID.fromString(ninjaId));
+        return foundNinja.orElse(null);
     };
+
+    public void deleteNinjaById(String ninjaId) {
+        Optional<NinjaModel> foundNinja = ninjaRepository.findById(UUID.fromString(ninjaId));
+
+        if(foundNinja.isEmpty()) {
+            throw new Error("Ninja not founded.");
+        };
+
+        ninjaRepository.delete(foundNinja.get());
+    }
 
 }
