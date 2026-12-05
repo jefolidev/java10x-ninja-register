@@ -5,6 +5,8 @@ import org.springframework.stereotype.Service;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Optional;
+import java.util.UUID;
 
 @Service
 public class NinjaService {
@@ -17,6 +19,11 @@ public class NinjaService {
     public List<NinjaModel> listAllNinjas() {
         List<NinjaModel> ninjas = ninjaRepository.findAll();
          return ninjas;
-    }
+    };
+
+    public NinjaModel findNinjaById(String ninjaId) {
+        Optional<NinjaModel> foundedNinja = ninjaRepository.findById(UUID.fromString(ninjaId));
+        return foundedNinja.orElse(null);
+    };
 
 }

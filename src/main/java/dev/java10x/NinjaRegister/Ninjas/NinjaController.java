@@ -24,8 +24,8 @@ public class NinjaController {
     @GetMapping("/ninjas")
     public List<NinjaModel> findManyNinjas() { return ninjaService.listAllNinjas(); };
 
-    @GetMapping("/ninja/:id")
-    public String findNinjaById() { return "Ninja."; };
+    @GetMapping("/ninja/{id}")
+    public NinjaModel findNinjaById(@PathVariable String id) { return ninjaService.findNinjaById(id); };
 
     @PatchMapping("/ninja/:id/disable")
     public String disableNinja(String id) { return "Ninja desabilitado."; };
