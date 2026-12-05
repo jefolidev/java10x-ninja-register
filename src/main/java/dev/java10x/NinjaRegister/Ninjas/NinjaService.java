@@ -16,6 +16,10 @@ public class NinjaService {
         this.ninjaRepository = ninjaRepository;
     }
 
+    public NinjaModel create(NinjaModel ninja) {
+        return ninjaRepository.save(ninja);
+    }
+
     public List<NinjaModel> listAllNinjas() {
         List<NinjaModel> ninjas = ninjaRepository.findAll();
          return ninjas;

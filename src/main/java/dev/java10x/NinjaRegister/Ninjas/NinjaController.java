@@ -19,7 +19,9 @@ public class NinjaController {
     };
 
     @PostMapping("/ninja/create")
-    public String create() { return "Ninja criado"; };
+    public NinjaModel create(@RequestBody NinjaModel ninja) {
+        return ninjaService.create(ninja);
+    };
 
     @GetMapping("/ninjas")
     public List<NinjaModel> findManyNinjas() { return ninjaService.listAllNinjas(); };
