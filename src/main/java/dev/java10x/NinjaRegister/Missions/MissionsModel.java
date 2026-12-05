@@ -1,5 +1,6 @@
 package dev.java10x.NinjaRegister.Missions;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import dev.java10x.NinjaRegister.Missions.Utils.Dificulty;
 import dev.java10x.NinjaRegister.Missions.Utils.Status;
 import dev.java10x.NinjaRegister.Ninjas.NinjaModel;
@@ -35,6 +36,7 @@ public class MissionsModel {
 
     @Setter
     @Getter
+    @JsonIgnore
     @OneToMany(mappedBy = "currentMission" )
     private List<NinjaModel> ninjas;
 }

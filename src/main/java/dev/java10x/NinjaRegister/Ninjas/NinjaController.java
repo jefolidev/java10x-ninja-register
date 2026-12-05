@@ -1,16 +1,38 @@
 package dev.java10x.NinjaRegister.Ninjas;
 
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
+
+import java.util.List;
 
 @RestController
 @RequestMapping
 public class NinjaController {
+    private NinjaService ninjaService;
 
-    @GetMapping("/" +
-            "welcome")
+    public NinjaController(NinjaService ninjaService) {
+        this.ninjaService = ninjaService;
+    }
+
+    @GetMapping("/welcome")
     public String welcome() {
         return "Hello World!";
-    }
+    };
+
+    @PostMapping("/ninja/create")
+    public String create() { return "Ninja criado"; };
+
+    @GetMapping("/ninjas")
+    public List<NinjaModel> findManyNinjas() { return ninjaService.listAllNinjas(); };
+
+    @GetMapping("/ninja/:id")
+    public String findNinjaById() { return "Ninja."; };
+
+    @PatchMapping("/ninja/:id/disable")
+    public String disableNinja(String id) { return "Ninja desabilitado."; };
+
+    @PatchMapping("/ninja/:id/enable")
+    public String enableNinja(String id) { return "Ninja ativado."; };
+
+    @PutMapping("ninja/:id")
+    public String updateNinja(String id) { return "Ninja alterado com sucesso!"; };
 }
