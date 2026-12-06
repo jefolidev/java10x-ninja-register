@@ -42,6 +42,11 @@ public class NinjaModel {
     @JoinColumn(name = "missions_id") // Foreign Key
     private MissionsModel currentMission;
 
+    @Setter
+    @Getter
+    @Column(name = "rank")
+    private String rank;
+
     public NinjaModel(String name, String email, int age) {
         this.name = name;
         this.email = email;

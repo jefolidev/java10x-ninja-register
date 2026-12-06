@@ -8,34 +8,44 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
+import java.util.stream.Collectors;
 
 @Service
 public class NinjaService {
     private NinjaRepository ninjaRepository;
+    private NinjaMapper ninjaMapper;
 
-    public NinjaService(NinjaRepository ninjaRepository) {
+    public NinjaService(NinjaRepository ninjaRepository, NinjaMapper ninjaMapper) {
         this.ninjaRepository = ninjaRepository;
+        this.ninjaMapper = ninjaMapper;
     }
 
-    public NinjaModel create(NinjaModel ninja) {
-        return ninjaRepository.save(ninja);
+    public NinjaDTO create(NinjaDTO rawNinja) {
+        NinjaModel ninja = ninjaRepository.save(ninjaMapper.toModel(rawNinja));;
+
+        return ninjaMapper.toDTO(ninja);
     }
 
-    public List<NinjaModel> listAllNinjas() {
+    public List<NinjaDTO> listAllNinjas() {
         List<NinjaModel> ninjas = ninjaRepository.findAll();
-         return ninjas;
+        return ninjas
+                .stream()
+                .map(ninjaMapper::toDTO)
+                .collect(Collectors.toList());
     };
 
-    public NinjaModel findNinjaById(String ninjaId) {
+    public NinjaDTO findNinjaById(String ninjaId) {
         Optional<NinjaModel> foundNinja = ninjaRepository.findById(UUID.fromString(ninjaId));
-        return foundNinja.orElse(null);
+        return foundNinja.map(ninjaMapper::toDTO).orElse(null);
     };
 
-    public NinjaModel update(String ninjaId, NinjaModel updatedNinja) {
+    public NinjaDTO update(String ninjaId, NinjaDTO updatedNinja) {
         Optional<NinjaModel> foundNinja = ninjaRepository.findById(UUID.fromString(ninjaId));
 
-        if(ninjaRepository.existsById(foundNinja.get().getId())) {
-            return ninjaRepository.save(updatedNinja);
+        if(foundNinja.isPresent()) {
+            NinjaModel ninja = ninjaRepository.save(ninjaMapper.toModel(updatedNinja));
+            ninja.setId(UUID.fromString(ninjaId));
+            return ninjaMapper.toDTO(ninjaMapper.toModel(updatedNinja));
         };
 
         throw new Error("Ninja not found.");
