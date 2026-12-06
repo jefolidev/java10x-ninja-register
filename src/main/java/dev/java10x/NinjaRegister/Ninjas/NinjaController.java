@@ -19,7 +19,7 @@ public class NinjaController {
     };
 
     @PostMapping("/ninja/create")
-    public NinjaModel create(@RequestBody NinjaModel ninja) {
+    public NinjaDTO create(@RequestBody NinjaDTO ninja) {
         return ninjaService.create(ninja);
     };
 
@@ -30,7 +30,7 @@ public class NinjaController {
     public NinjaModel findNinjaById(@PathVariable String id) { return ninjaService.findNinjaById(id); };
 
     @PatchMapping("/ninja/{id}/update")
-    public NinjaModel updateNinjaById(@PathVariable String id, @RequestBody NinjaModel ninja) {
+    public NinjaDTO updateNinjaById(@PathVariable String id, @RequestBody NinjaDTO ninja) {
         return ninjaService.update(id, ninja);
     }
 
