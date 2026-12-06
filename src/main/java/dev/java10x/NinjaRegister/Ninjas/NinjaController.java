@@ -29,6 +29,11 @@ public class NinjaController {
     @GetMapping("/ninja/{id}")
     public NinjaModel findNinjaById(@PathVariable String id) { return ninjaService.findNinjaById(id); };
 
+    @PatchMapping("/ninja/{id}/update")
+    public NinjaModel updateNinjaById(@PathVariable String id, @RequestBody NinjaModel ninja) {
+        return ninjaService.update(id, ninja);
+    }
+
     @PatchMapping("/ninja/:id/disable")
     public String disableNinja(String id) { return "Ninja desabilitado."; };
 

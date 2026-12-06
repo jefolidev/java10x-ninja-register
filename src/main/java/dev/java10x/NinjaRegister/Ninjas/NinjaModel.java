@@ -20,6 +20,7 @@ public class NinjaModel {
     @Id
     @GeneratedValue(strategy = GenerationType.UUID)
     @Getter
+    @Setter
     private UUID id;
 
     @Setter

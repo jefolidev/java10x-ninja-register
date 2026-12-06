@@ -1,6 +1,7 @@
 package dev.java10x.NinjaRegister.Ninjas;
 
 import org.apache.tomcat.util.json.JSONParser;
+import org.hibernate.annotations.NotFound;
 import org.springframework.stereotype.Service;
 
 import java.util.ArrayList;
@@ -29,6 +30,16 @@ public class NinjaService {
         Optional<NinjaModel> foundNinja = ninjaRepository.findById(UUID.fromString(ninjaId));
         return foundNinja.orElse(null);
     };
+
+    public NinjaModel update(String ninjaId, NinjaModel updatedNinja) {
+        Optional<NinjaModel> foundNinja = ninjaRepository.findById(UUID.fromString(ninjaId));
+
+        if(ninjaRepository.existsById(foundNinja.get().getId())) {
+            return ninjaRepository.save(updatedNinja);
+        };
+
+        throw new Error("Ninja not found.");
+    }
 
     public void deleteNinjaById(String ninjaId) {
         Optional<NinjaModel> foundNinja = ninjaRepository.findById(UUID.fromString(ninjaId));
