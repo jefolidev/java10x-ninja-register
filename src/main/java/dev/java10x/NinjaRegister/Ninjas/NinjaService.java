@@ -8,6 +8,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
+import java.util.stream.Collectors;
 
 @Service
 public class NinjaService {
@@ -25,21 +26,25 @@ public class NinjaService {
         return ninjaMapper.toDTO(ninja);
     }
 
-    public List<NinjaModel> listAllNinjas() {
+    public List<NinjaDTO> listAllNinjas() {
         List<NinjaModel> ninjas = ninjaRepository.findAll();
-         return ninjas;
+        return ninjas
+                .stream()
+                .map(ninjaMapper::toDTO)
+                .collect(Collectors.toList());
     };
 
-    public NinjaModel findNinjaById(String ninjaId) {
+    public NinjaDTO findNinjaById(String ninjaId) {
         Optional<NinjaModel> foundNinja = ninjaRepository.findById(UUID.fromString(ninjaId));
-        return foundNinja.orElse(null);
+        return foundNinja.map(ninjaMapper::toDTO).orElse(null);
     };
 
     public NinjaDTO update(String ninjaId, NinjaDTO updatedNinja) {
         Optional<NinjaModel> foundNinja = ninjaRepository.findById(UUID.fromString(ninjaId));
 
-        if(ninjaRepository.existsById(foundNinja.get().getId())) {
+        if(foundNinja.isPresent()) {
             NinjaModel ninja = ninjaRepository.save(ninjaMapper.toModel(updatedNinja));
+            ninja.setId(UUID.fromString(ninjaId));
             return ninjaMapper.toDTO(ninjaMapper.toModel(updatedNinja));
         };
 

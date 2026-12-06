@@ -24,10 +24,10 @@ public class NinjaController {
     };
 
     @GetMapping("/ninjas")
-    public List<NinjaModel> findManyNinjas() { return ninjaService.listAllNinjas(); };
+    public List<NinjaDTO> findManyNinjas() { return ninjaService.listAllNinjas(); };
 
     @GetMapping("/ninja/{id}")
-    public NinjaModel findNinjaById(@PathVariable String id) { return ninjaService.findNinjaById(id); };
+    public NinjaDTO findNinjaById(@PathVariable String id) { return ninjaService.findNinjaById(id); };
 
     @PatchMapping("/ninja/{id}/update")
     public NinjaDTO updateNinjaById(@PathVariable String id, @RequestBody NinjaDTO ninja) {
