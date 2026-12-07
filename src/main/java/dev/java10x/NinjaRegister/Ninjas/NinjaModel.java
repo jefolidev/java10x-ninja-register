@@ -3,10 +3,7 @@ package dev.java10x.NinjaRegister.Ninjas;
 import dev.java10x.NinjaRegister.Missions.MissionsModel;
 import jakarta.persistence.*;
 
-import lombok.Getter;
-import lombok.Setter;
-import lombok.AllArgsConstructor;
-import lombok.NoArgsConstructor;
+import lombok.*;
 import org.hibernate.annotations.ColumnDefault;
 
 import java.util.List;
@@ -16,6 +13,7 @@ import java.util.UUID;
 @Table(name = "ninja_user")
 @NoArgsConstructor
 @AllArgsConstructor
+@ToString(exclude = "missions")
 public class NinjaModel {
 
     @Id

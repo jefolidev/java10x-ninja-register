@@ -5,10 +5,7 @@ import dev.java10x.NinjaRegister.Missions.Utils.Dificulty;
 import dev.java10x.NinjaRegister.Missions.Utils.Status;
 import dev.java10x.NinjaRegister.Ninjas.NinjaModel;
 import jakarta.persistence.*;
-import lombok.AllArgsConstructor;
-import lombok.Getter;
-import lombok.NoArgsConstructor;
-import lombok.Setter;
+import lombok.*;
 
 import java.util.List;
 
@@ -16,6 +13,7 @@ import java.util.List;
 @Table(name = "missions")
 @NoArgsConstructor
 @AllArgsConstructor
+@ToString
 public class MissionsModel {
     @Getter
     @Id
