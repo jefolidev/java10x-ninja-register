@@ -7,6 +7,7 @@ import lombok.Getter;
 import lombok.Setter;
 import lombok.AllArgsConstructor;
 import lombok.NoArgsConstructor;
+import org.hibernate.annotations.ColumnDefault;
 
 import java.util.List;
 import java.util.UUID;
@@ -46,6 +47,12 @@ public class NinjaModel {
     @Getter
     @Column(name = "rank")
     private String rank;
+
+    @Setter
+    @Getter
+    @Column(name = "is_disabled", nullable = false)
+    @ColumnDefault("true")
+    private boolean isDisabled = false;
 
     public NinjaModel(String name, String email, int age) {
         this.name = name;

@@ -17,4 +17,5 @@ public class NinjaDTO {
     private int age;
     private MissionsModel currentMission;
     private String rank;
+    private boolean isDisabled;
 }

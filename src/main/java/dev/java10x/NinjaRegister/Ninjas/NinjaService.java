@@ -54,11 +54,33 @@ public class NinjaService {
     public void deleteNinjaById(String ninjaId) {
         Optional<NinjaModel> foundNinja = ninjaRepository.findById(UUID.fromString(ninjaId));
 
-        if(foundNinja.isEmpty()) {
-            throw new Error("Ninja not founded.");
-        };
+        if(foundNinja.isEmpty()) throw new Error("Ninja not found.");
 
         ninjaRepository.delete(foundNinja.get());
     }
 
+    public void enableNinja(String ninjaId) {
+        Optional<NinjaModel> foundNinja = ninjaRepository.findById(UUID.fromString(ninjaId));
+
+        if(foundNinja.isPresent()) {
+            if(!foundNinja.get().isDisabled()) throw new Error("Ninja already enabled.");
+            foundNinja.get().setDisabled(false);
+            ninjaRepository.save(foundNinja.get());
+        }
+
+        throw new Error("Ninja not found.");
+
+    }
+
+    public void disableNinja(String ninjaId) {
+        Optional<NinjaModel> foundNinja = ninjaRepository.findById(UUID.fromString(ninjaId));
+
+        if(foundNinja.isPresent()) {
+            if(foundNinja.get().isDisabled()) throw new Error("Ninja already disabled.");
+            foundNinja.get().setDisabled(true);
+            ninjaRepository.save(foundNinja.get());
+        }
+
+        throw new Error("Ninja not found.");
+    }
 }

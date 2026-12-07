@@ -13,6 +13,7 @@ public class NinjaMapper {
         ninja.setAge(ninjaDTO.getAge());
         ninja.setCurrentMission(ninjaDTO.getCurrentMission());
         ninja.setRank(ninjaDTO.getRank());
+        ninja.setDisabled(ninjaDTO.isDisabled());
 
         return ninja;
     };
@@ -26,6 +27,7 @@ public class NinjaMapper {
         ninja.setAge(ninjaModel.getAge());
         ninja.setCurrentMission(ninjaModel.getCurrentMission());
         ninja.setRank(ninjaModel.getRank());
+        ninja.setDisabled(ninjaModel.isDisabled());
 
         return ninja;
     }
